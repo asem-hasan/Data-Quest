@@ -25,26 +25,27 @@ if __name__ == "__main__":
     print(f"Item list: {keys}")
     print(f"Total quantity of the {len_inventory} items: {total_quantity}")
     i = 0
-    min = max = values[0]
-    min_index = max_index = 0
-    while i < len_inventory:
-        item = keys[i]
-        quantity = inventory[item]
-        if quantity < min:
-            min = quantity
-            min_index = i
-        if quantity > max:
-            max = quantity
-            max_index = i
-        try:
-            percentage = (quantity / total_quantity) * 100
-        except ZeroDivisionError:
-            percentage = 0
-        print(f"Item {item} represents {round(percentage, 1)}%")
-        i += 1
-    print(f"Item most abundant: {keys[max_index]} ", end="")
-    print(f"with quantity {values[max_index]}")
-    print(f"Item least abundant: {keys[min_index]} ", end="")
-    print(f"with quantity {values[min_index]}")
+    if len_inventory != 0:
+        min = max = values[0]
+        min_index = max_index = 0
+        while i < len_inventory:
+            item = keys[i]
+            quantity = inventory[item]
+            if quantity < min:
+                min = quantity
+                min_index = i
+            if quantity > max:
+                max = quantity
+                max_index = i
+            try:
+                percentage = (quantity / total_quantity) * 100
+            except ZeroDivisionError:
+                percentage = 0
+            print(f"Item {item} represents {round(percentage, 1)}%")
+            i += 1
+        print(f"Item most abundant: {keys[max_index]} ", end="")
+        print(f"with quantity {values[max_index]}")
+        print(f"Item least abundant: {keys[min_index]} ", end="")
+        print(f"with quantity {values[min_index]}")
     inventory.update({"magic_item": 1})
     print(f"Updated inventory: {inventory}")
