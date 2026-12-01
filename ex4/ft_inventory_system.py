@@ -36,7 +36,10 @@ if __name__ == "__main__":
         if quantity > max:
             max = quantity
             max_index = i
-        percentage = (quantity / total_quantity) * 100
+        try:
+            percentage = (quantity / total_quantity) * 100
+        except ZeroDivisionError:
+            percentage = 0
         print(f"Item {item} represents {round(percentage, 1)}%")
         i += 1
     print(f"Item most abundant: {keys[max_index]} ", end="")
